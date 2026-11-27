@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+/* ============================================================
+   The Canvas India — design tokens
+   Use these in Tailwind classes, e.g. bg-brand, text-ink, font-display
+   ============================================================ */
+@theme {
+  --color-brand: #4e2d7b;
+  --color-brand-dark: #3a1f5e;
+  --color-brand-soft: #f4eff8;
+  --color-brand-tint: #e6dcef;
+  --color-brand-line: #ece6f1;
+  --color-ink: #1b1424;
+  --color-muted: #5e566a;
+  --color-star: #f2a900;
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), sans-serif;
+
+  --animate-marquee: marquee 30s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
