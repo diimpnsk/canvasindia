@@ -10,18 +10,21 @@ export const site = {
   description:
     "Gallery-quality canvas prints in any size — made from your photos or from our curated collection.",
 
-  // Scrolling announcement bar under the header
+  // Scrolling purple strip under the header.
+  // Each phrase is followed by its own small symbol.
   announcements: [
-    "No paper — pure canvas",
-    "Custom sizes in inches",
-    "Made in India",
-    "[Your key feature]", // TODO: replace
+    { text: "Canvas Crafted", symbol: "✦" },
+    { text: "Made To Impress", symbol: "✺" },
+    { text: "Beyond Décor", symbol: "❖" },
+    { text: "Own The Space", symbol: "✸" },
+    { text: "Mood On Your Walls", symbol: "❋" },
+    { text: "For The Aesthetic", symbol: "✿" },
   ],
 
   // Stats strip on the home page
   stats: [
-    { value: "[X]+", label: "Years of experience" }, // TODO: replace
-    { value: "[N]+", label: "Orders fulfilled" }, // TODO: replace
+    { value: "5+", label: "Years of experience" },
+    { value: "5,000+", label: "Orders fulfilled" },
     { value: "5.0 ★", label: "Google rating" },
   ],
 

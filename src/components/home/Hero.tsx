@@ -1,25 +1,37 @@
+import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
-import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
+
+// Hero artworks live in /public/images. Replace the files to change them.
+const heroImages = [
+  { src: "/images/hero-1.jpg", alt: "Luxury car canvas print on a white gallery wall" },
+  { src: "/images/hero-chill.jpg", alt: "Cartoon canvas print with the word CHILL on a dark grey wall" },
+];
+
+const frame =
+  "relative aspect-[3/4] overflow-hidden rounded-sm shadow-[8px_10px_0_-2px_#d9d0e3,0_25px_40px_-18px_rgba(27,20,36,.45)]";
 
 /** Home hero: headline + stats on the left, two artworks on the right. */
 export function Hero() {
   return (
     <section className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 md:py-16">
       <div className="flex flex-col gap-6">
-        <p className="text-xs font-semibold tracking-[0.25em] text-brand">CANVAS ART · MADE IN INDIA</p>
+        <p className="text-xs font-semibold tracking-[0.25em] text-brand">BEYOND DÉCOR</p>
         <h1 className="font-display text-5xl font-bold uppercase leading-[0.95] tracking-tight sm:text-6xl">
-          Art that
+          Set the mood
           <br />
-          owns the wall.
+          on your walls.
         </h1>
-        <p className="max-w-md text-lg leading-relaxed text-muted">{site.description}</p>
+        <p className="max-w-md text-lg leading-relaxed text-muted">
+          From calm landscapes to bold statement art, find the canvas that feels like you, or design
+          one from your own photo.
+        </p>
         <div className="flex flex-wrap gap-3">
           <Link
             href="/products"
             className="rounded-full bg-ink px-7 py-3.5 font-semibold text-white hover:bg-brand"
           >
-            Shop collection
+            Shop the vibe
           </Link>
           <Link
             href="/custom-canvas"
@@ -39,12 +51,18 @@ export function Hero() {
       </div>
 
       <div className="relative grid grid-cols-2 items-start gap-5">
-        <div className="shadow-[8px_10px_0_-2px_#d9d0e3,0_25px_40px_-18px_rgba(27,20,36,.45)]">
-          <ImagePlaceholder label="Hero artwork 1" showIcon className="aspect-[3/4]" />
-        </div>
-        <div className="mt-16 shadow-[8px_10px_0_-2px_#d9d0e3,0_25px_40px_-18px_rgba(27,20,36,.45)]">
-          <ImagePlaceholder label="Hero artwork 2" showIcon className="aspect-[3/4]" />
-        </div>
+        {heroImages.map((img, i) => (
+          <div key={img.src} className={`${frame} ${i === 1 ? "mt-16" : ""}`}>
+            <Image
+              src={img.src}
+              alt={img.alt}
+              fill
+              priority
+              sizes="(min-width: 768px) 25vw, 50vw"
+              className="object-cover"
+            />
+          </div>
+        ))}
       </div>
     </section>
   );
