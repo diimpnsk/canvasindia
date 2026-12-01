@@ -17,9 +17,12 @@ export default function HomePage() {
 
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         <div className="mb-6 flex items-end justify-between gap-4">
-          <h2 className="font-display text-2xl font-bold uppercase tracking-wide sm:text-3xl">Trending now</h2>
-          <Link href="/products" className="text-sm font-semibold underline underline-offset-4 hover:text-brand">
-            View all
+          <div>
+            <h2 className="font-display text-2xl font-bold uppercase tracking-wide sm:text-3xl">Hot right now 🔥</h2>
+            <p className="mt-1 text-muted">Selling faster than your Wi-Fi.</p>
+          </div>
+          <Link href="/products" className="shrink-0 text-sm font-semibold underline underline-offset-4 hover:text-brand">
+            View the heat →
           </Link>
         </div>
         <ProductGrid products={trending} />

@@ -1,17 +1,46 @@
+import Image from "next/image";
 import Link from "next/link";
 import { type Product, startingPrice } from "@/lib/catalog";
 import { formatINR } from "@/lib/format";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { HeartIcon } from "@/components/ui/icons";
 
+const badgeTone = {
+  brand: "bg-brand text-white",
+  light: "bg-white/85 text-ink backdrop-blur-sm",
+  dark: "bg-ink/85 text-white backdrop-blur-sm",
+};
+
 export function ProductCard({ product }: { product: Product }) {
   return (
     <Link href={`/products/${product.slug}`} className="group flex flex-col gap-2">
       <div className="relative aspect-[4/5] overflow-hidden rounded-lg">
-        <ImagePlaceholder
-          label="Room mockup image"
-          className="size-full transition-transform duration-500 group-hover:scale-105"
-        />
+        {product.image ? (
+          <Image
+            src={product.image}
+            alt={product.name}
+            fill
+            sizes="(min-width: 1024px) 25vw, 50vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        ) : (
+          <ImagePlaceholder
+            label="Room mockup image"
+            className="size-full transition-transform duration-500 group-hover:scale-105"
+          />
+        )}
+        {product.badge && (
+          <span
+            className={`absolute left-2.5 top-2.5 rounded-full px-3 py-1 text-[11px] font-semibold tracking-wide shadow-sm ${badgeTone[product.badge.tone]}`}
+          >
+            {product.badge.label}
+          </span>
+        )}
+        {/* Hover strip (desktop only) */}
+        <span className="absolute inset-x-0 bottom-0 hidden translate-y-full items-center justify-between bg-ink/75 px-4 py-2.5 text-xs font-medium text-white backdrop-blur-sm transition-transform duration-300 group-hover:translate-y-0 md:flex">
+          <span>{product.variants.length} sizes · in inches</span>
+          <span className="font-semibold">See the vibe →</span>
+        </span>
         <span className="absolute right-2.5 top-2.5 flex size-9 items-center justify-center rounded-full bg-white/90 text-ink opacity-0 shadow-sm transition-opacity group-hover:opacity-100">
           <HeartIcon className="size-[18px]" />
         </span>

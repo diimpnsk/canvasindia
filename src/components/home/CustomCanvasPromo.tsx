@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
+import Image from "next/image";
 
 const steps = [
   { n: "01", title: "Upload", text: "Add any photo from your phone or computer." },
@@ -36,11 +36,15 @@ export function CustomCanvasPromo() {
             Start designing
           </Link>
         </div>
-        <ImagePlaceholder
-          label="Custom canvas example image"
-          showIcon
-          className="min-h-72 bg-brand-dark text-[#d8c8ea]"
-        />
+        <div className="relative min-h-80 bg-brand-dark">
+          <Image
+            src="/images/custom-canvas-example.jpg"
+            alt="Custom canvas with the words Downtown Dream Drive, hanging above a bed"
+            fill
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className="object-cover"
+          />
+        </div>
       </div>
     </section>
   );

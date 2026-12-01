@@ -27,6 +27,10 @@ export type Product = {
   categorySlug: string;
   description: string;
   isTrending: boolean;
+  /** Main product image in /public, e.g. "/images/products/abc.jpg" (4:5 shape). */
+  image?: string;
+  /** Small label on the product image. Use on a few products only. */
+  badge?: { label: string; tone: "brand" | "light" | "dark" };
   variants: Variant[];
 };
 
@@ -53,6 +57,8 @@ export const products: Product[] = [
     slug: "custom-photo-canvas",
     name: "Custom Photo Canvas",
     categorySlug: "photo-canvas",
+    image: "/images/products/custom-photo-canvas.jpg",
+    badge: { label: "Make it yours ✦", tone: "light" },
     description:
       "Turn your favourite photo into a gallery-quality canvas print. Printed on real canvas — never paper.",
     isTrending: true,
@@ -62,6 +68,8 @@ export const products: Product[] = [
     slug: "family-portrait-canvas",
     name: "Family Portrait Canvas",
     categorySlug: "family-portraits",
+    image: "/images/products/family-portrait-canvas.jpg",
+    badge: { label: "Make it yours ✦", tone: "light" },
     description: "A timeless family portrait printed on pure canvas — made for your living room wall.",
     isTrending: true,
     variants: standardVariants("fpc"),
@@ -70,6 +78,8 @@ export const products: Product[] = [
     slug: "couple-memory-canvas",
     name: "Couple Memory Canvas",
     categorySlug: "gifts",
+    image: "/images/products/couple-memory-canvas.jpg",
+    badge: { label: "Hot rn 🔥", tone: "brand" },
     description: "Your special moment together, printed on canvas. A gift that lasts.",
     isTrending: true,
     variants: standardVariants("cmc"),
@@ -78,6 +88,8 @@ export const products: Product[] = [
     slug: "abstract-wall-art",
     name: "Abstract Wall Art",
     categorySlug: "wall-art",
+    image: "/images/products/abstract-wall-art-3.jpg",
+    badge: { label: "Fresh drop", tone: "dark" },
     description: "Bold abstract artwork printed on canvas to bring colour to any room.",
     isTrending: true,
     variants: standardVariants("awa"),
@@ -86,6 +98,8 @@ export const products: Product[] = [
     slug: "pet-portrait-canvas",
     name: "Pet Portrait Canvas",
     categorySlug: "photo-canvas",
+    image: "/images/products/pet-portrait-canvas.jpg",
+    badge: { label: "Fan fave ♡", tone: "light" },
     description: "Celebrate your pet with a custom canvas portrait.",
     isTrending: true,
     variants: standardVariants("ppc"),
@@ -94,6 +108,7 @@ export const products: Product[] = [
     slug: "travel-collage-canvas",
     name: "Travel Collage Canvas",
     categorySlug: "photo-canvas",
+    image: "/images/products/travel-collage-canvas.jpg",
     description: "Combine your favourite travel photos into one collage canvas.",
     isTrending: true,
     variants: standardVariants("tcc"),
@@ -102,6 +117,7 @@ export const products: Product[] = [
     slug: "spiritual-art-canvas",
     name: "Spiritual Art Canvas",
     categorySlug: "wall-art",
+    image: "/images/products/spiritual-art-canvas-2.jpg",
     description: "Peaceful spiritual artwork printed on canvas for your home or office.",
     isTrending: true,
     variants: standardVariants("sac"),
@@ -110,6 +126,7 @@ export const products: Product[] = [
     slug: "three-panel-landscape-set",
     name: "3-Panel Landscape Set",
     categorySlug: "multi-panel",
+    image: "/images/products/three-panel-landscape-set.jpg",
     description: "A landscape split across three canvas panels for a striking wall display.",
     isTrending: true,
     variants: standardVariants("tpl"),

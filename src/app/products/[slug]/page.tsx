@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { CustomCanvasPromo } from "@/components/home/CustomCanvasPromo";
 import { ProductGrid } from "@/components/product/ProductCard";
 import { ProductGallery } from "@/components/product/ProductGallery";
@@ -24,8 +25,37 @@ export async function generateMetadata(props: PageProps<"/products/[slug]">): Pr
 // TODO (Phase 9): load real reviews from the database.
 const reviews: Review[] = [];
 
-export default async function ProductPage(props: PageProps<"/products/[slug]">) {
-  const { slug } = await props.params;
+type Params = PageProps<"/products/[slug]">["params"];
+
+// The page shell renders instantly; the part that reads the URL (slug)
+// sits inside <Suspense> so navigation never waits on it.
+export default function ProductPage(props: PageProps<"/products/[slug]">) {
+  return (
+    <Suspense fallback={<ProductSkeleton />}>
+      <ProductContent params={props.params} />
+    </Suspense>
+  );
+}
+
+function ProductSkeleton() {
+  return (
+    <div className="mx-auto max-w-7xl px-4 pt-5 sm:px-6" aria-busy="true" aria-label="Loading product">
+      <div className="mb-5 h-4 w-60 animate-pulse rounded bg-brand-soft" />
+      <div className="grid gap-10 md:grid-cols-2 lg:gap-14">
+        <div className="aspect-[4/5] animate-pulse rounded-3xl bg-brand-soft" />
+        <div className="flex flex-col gap-4">
+          <div className="h-10 w-3/4 animate-pulse rounded-lg bg-brand-soft" />
+          <div className="h-5 w-40 animate-pulse rounded bg-brand-soft" />
+          <div className="h-24 w-full animate-pulse rounded-xl bg-brand-soft" />
+          <div className="h-12 w-full animate-pulse rounded-full bg-brand-soft" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+async function ProductContent({ params }: { params: Params }) {
+  const { slug } = await params;
   const product = getProduct(slug);
   if (!product) notFound();
 
@@ -54,7 +84,7 @@ export default async function ProductPage(props: PageProps<"/products/[slug]">) 
 
       {/* Gallery + purchase box */}
       <section className="grid gap-10 md:grid-cols-2 lg:gap-14">
-        <ProductGallery productName={product.name} />
+        <ProductGallery productName={product.name} image={product.image} />
         <div className="flex flex-col gap-4">
           <h1 className="font-display text-4xl font-bold leading-tight">{product.name}</h1>
           <a href="#reviews" className="flex items-center gap-2 text-sm font-medium text-brand">
