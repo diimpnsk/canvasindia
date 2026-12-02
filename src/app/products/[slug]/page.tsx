@@ -84,7 +84,7 @@ async function ProductContent({ params }: { params: Params }) {
 
       {/* Gallery + purchase box */}
       <section className="grid gap-10 md:grid-cols-2 lg:gap-14">
-        <ProductGallery productName={product.name} image={product.image} />
+        <ProductGallery productName={product.name} image={product.image} gallery={product.gallery} />
         <div className="flex flex-col gap-4">
           <div>
             {product.tagline && (

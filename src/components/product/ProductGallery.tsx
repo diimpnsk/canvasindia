@@ -4,54 +4,57 @@ import Image from "next/image";
 import { useState } from "react";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 
-// TODO (Phase 5): receive real image URLs from the ProductImage table.
-const IMAGE_COUNT = 6;
-
-export function ProductGallery({ productName, image }: { productName: string; image?: string }) {
+/**
+ * Product photos: the main image first, then any extra gallery photos.
+ * Thumbnails appear only when there is more than one photo, one per photo.
+ */
+export function ProductGallery({
+  productName,
+  image,
+  gallery = [],
+}: {
+  productName: string;
+  image?: string;
+  gallery?: string[];
+}) {
   const [active, setActive] = useState(0);
+  const photos = [image, ...gallery].filter((src): src is string => Boolean(src));
+  const activePhoto = photos[active];
 
   return (
     <div className="flex flex-col gap-3">
-      {image && active === 0 ? (
-        <div className="relative aspect-[4/5] overflow-hidden rounded-3xl">
+      {activePhoto ? (
+        <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-[#e9e6e3]">
           <Image
-            src={image}
-            alt={productName}
+            src={activePhoto}
+            alt={`${productName} — image ${active + 1}`}
             fill
-            priority
+            priority={active === 0}
             sizes="(min-width: 768px) 50vw, 100vw"
-            className="object-cover"
+            className="object-contain"
           />
         </div>
       ) : (
-        <ImagePlaceholder
-          label={`${productName} — image ${active + 1} of ${IMAGE_COUNT}`}
-          showIcon
-          className="aspect-[4/5] rounded-3xl font-semibold"
-        />
+        <ImagePlaceholder label={productName} showIcon className="aspect-[4/5] rounded-3xl font-semibold" />
       )}
-      <div className="grid grid-cols-6 gap-2.5">
-        {Array.from({ length: IMAGE_COUNT }, (_, i) => (
-          <button
-            key={i}
-            type="button"
-            onClick={() => setActive(i)}
-            aria-label={`Show image ${i + 1}`}
-            aria-current={i === active}
-            className={`relative aspect-square overflow-hidden rounded-xl text-xs ${
-              i === active
-                ? "border-2 border-brand bg-brand-tint text-brand"
-                : "border-2 border-transparent bg-brand-soft text-[#6b5a80] hover:border-brand-tint"
-            }`}
-          >
-            {image && i === 0 ? (
-              <Image src={image} alt="" fill sizes="80px" className="object-cover" />
-            ) : (
-              i + 1
-            )}
-          </button>
-        ))}
-      </div>
+      {photos.length > 1 && (
+        <div className="grid grid-cols-4 gap-2.5">
+          {photos.map((src, i) => (
+            <button
+              key={src}
+              type="button"
+              onClick={() => setActive(i)}
+              aria-label={`Show image ${i + 1}`}
+              aria-current={i === active}
+              className={`relative aspect-square overflow-hidden rounded-xl border-2 ${
+                i === active ? "border-brand" : "border-transparent hover:border-brand-tint"
+              }`}
+            >
+              <Image src={src} alt="" fill sizes="80px" className="object-cover" />
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

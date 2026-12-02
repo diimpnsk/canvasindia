@@ -2,7 +2,7 @@ import { CustomRequestForm } from "./CustomRequestForm";
 
 /** Enquiry form for bulk orders, special sizes and other custom work. */
 export function CustomDesignSection({
-  title = "Bulk order or special size?",
+  title = "Got a big idea? We're listening.",
 }: {
   title?: string;
 }) {
@@ -13,8 +13,8 @@ export function CustomDesignSection({
           <p className="text-xs font-semibold tracking-[0.25em] text-brand">CONNECT WITH US</p>
           <h2 className="font-display text-3xl font-bold uppercase">{title}</h2>
           <p className="max-w-sm text-muted">
-            Collages, multi-panel sets, corporate gifts or a size we don&apos;t list — tell us
-            what you need and we&apos;ll get back to you with a quote.
+            Bulk orders, collages, multi-panel sets, office gifting or a size that&apos;s not on the
+            menu. Slide into our inbox and we&apos;ll send a quote, no cap.
           </p>
         </div>
         <CustomRequestForm />

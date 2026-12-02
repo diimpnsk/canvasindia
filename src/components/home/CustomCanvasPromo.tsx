@@ -2,9 +2,9 @@ import Link from "next/link";
 import Image from "next/image";
 
 const steps = [
-  { n: "01", title: "Drop your pic", text: "Any photo from your phone or laptop works." },
-  { n: "02", title: "Pick your size", text: "We'll tell you which sizes print crisp." },
-  { n: "03", title: "Add your flex", text: "Names, dates or a little message, right on the photo." },
+  { n: "01", title: "Upload", text: "Add any photo from your phone or computer." },
+  { n: "02", title: "Pick a size", text: "We instantly check which sizes will print sharply." },
+  { n: "03", title: "Make it yours", text: "Add names, dates or a message right on the photo." },
 ];
 
 export function CustomCanvasPromo() {
@@ -14,9 +14,9 @@ export function CustomCanvasPromo() {
         <div className="flex flex-col gap-6 p-8 sm:p-12">
           <p className="text-xs font-semibold tracking-[0.25em] text-[#d8c8ea]">CUSTOM CANVAS</p>
           <h2 className="font-display text-4xl font-bold uppercase leading-tight">
-            Your pic,
+            Your photo.
             <br />
-            but make it wall art.
+            Your size. Your words.
           </h2>
           <ol className="flex flex-col gap-4">
             {steps.map((step) => (
@@ -33,7 +33,7 @@ export function CustomCanvasPromo() {
             href="/custom-canvas"
             className="self-start rounded-full bg-white px-7 py-3.5 font-semibold text-brand hover:bg-brand-soft"
           >
-            Design mine ✦
+            Start designing
           </Link>
         </div>
         <div className="relative min-h-80 bg-brand-dark">

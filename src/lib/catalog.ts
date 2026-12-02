@@ -31,6 +31,8 @@ export type Product = {
   isTrending: boolean;
   /** Main product image in /public, e.g. "/images/products/abc.jpg" (4:5 shape). */
   image?: string;
+  /** Extra photos shown after the main image on the product page (slots 2–4). */
+  gallery?: string[];
   /** Small label on the product image. Use on a few products only. */
   badge?: { label: string; tone: "brand" | "light" | "dark" };
   variants: Variant[];
@@ -60,6 +62,11 @@ export const products: Product[] = [
     name: "Custom Photo Canvas",
     categorySlug: "photo-canvas",
     image: "/images/products/custom-photo-canvas.jpg",
+    gallery: [
+      "/images/products/custom-photo-canvas-gallery-light.jpg",
+      "/images/products/custom-photo-canvas-bedroom.jpg",
+      "/images/products/custom-photo-canvas-spotlight.jpg",
+    ],
     badge: { label: "Make it yours ✦", tone: "light" },
     description:
       "Turn your favourite photo into a gallery-quality canvas print. Printed on real canvas — never paper.",
@@ -71,6 +78,11 @@ export const products: Product[] = [
     name: "Family Portrait Canvas",
     categorySlug: "family-portraits",
     image: "/images/products/family-portrait-canvas.jpg",
+    gallery: [
+      "/images/products/family-portrait-canvas-gallery-light.jpg",
+      "/images/products/family-portrait-canvas-bedroom.jpg",
+      "/images/products/family-portrait-canvas-spotlight.jpg",
+    ],
     badge: { label: "Make it yours ✦", tone: "light" },
     description: "Your whole crew in one frame. Send us a family photo and we turn it into a gallery-style canvas for your living room.",
     isTrending: true,
@@ -81,6 +93,11 @@ export const products: Product[] = [
     name: "Couple Memory Canvas",
     categorySlug: "gifts",
     image: "/images/products/couple-memory-canvas.jpg",
+    gallery: [
+      "/images/products/couple-memory-canvas-gallery-light.jpg",
+      "/images/products/couple-memory-canvas-bedroom.jpg",
+      "/images/products/couple-memory-canvas-spotlight.jpg",
+    ],
     badge: { label: "Hot rn 🔥", tone: "brand" },
     description: "The proposal, the first trip, the big day. Turn your favourite moment together into a canvas that lasts.",
     isTrending: true,
@@ -91,6 +108,11 @@ export const products: Product[] = [
     name: "Abstract Wall Art",
     categorySlug: "wall-art",
     image: "/images/products/abstract-wall-art-3.jpg",
+    gallery: [
+      "/images/products/abstract-wall-art-gallery-light.jpg",
+      "/images/products/abstract-wall-art-bedroom.jpg",
+      "/images/products/abstract-wall-art-spotlight.jpg",
+    ],
     badge: { label: "Fresh drop", tone: "dark" },
     description: "A moody red-wine still life with rich, warm tones. Made for dining rooms, bars and cosy corners.",
     isTrending: true,
@@ -101,6 +123,11 @@ export const products: Product[] = [
     name: "Pet Portrait Canvas",
     categorySlug: "photo-canvas",
     image: "/images/products/pet-portrait-canvas.jpg",
+    gallery: [
+      "/images/products/pet-portrait-canvas-gallery-light.jpg",
+      "/images/products/pet-portrait-canvas-bedroom.jpg",
+      "/images/products/pet-portrait-canvas-spotlight.jpg",
+    ],
     badge: { label: "Fan fave ♡", tone: "light" },
     description: "A leopard dripping in diamonds: bold, luxe and impossible to ignore. A statement piece for any wall.",
     isTrending: true,
@@ -111,6 +138,11 @@ export const products: Product[] = [
     name: "Travel Collage Canvas",
     categorySlug: "photo-canvas",
     image: "/images/products/travel-collage-canvas.jpg",
+    gallery: [
+      "/images/products/travel-collage-canvas-gallery-light.jpg",
+      "/images/products/travel-collage-canvas-bedroom.jpg",
+      "/images/products/travel-collage-canvas-spotlight.jpg",
+    ],
     description: "India's icons in one golden-hour collage. A love letter to Bharat for your wall.",
     isTrending: true,
     variants: standardVariants("tcc"),
@@ -120,6 +152,11 @@ export const products: Product[] = [
     name: "Spiritual Art Canvas",
     categorySlug: "wall-art",
     image: "/images/products/spiritual-art-canvas-2.jpg",
+    gallery: [
+      "/images/products/spiritual-art-canvas-gallery-light.jpg",
+      "/images/products/spiritual-art-canvas-bedroom.jpg",
+      "/images/products/spiritual-art-canvas-spotlight.jpg",
+    ],
     description: "A serene Buddha bathed in golden light. Brings calm to your home, office or meditation corner.",
     isTrending: true,
     variants: standardVariants("sac"),
@@ -129,6 +166,11 @@ export const products: Product[] = [
     name: "3-Panel Landscape Set",
     categorySlug: "multi-panel",
     image: "/images/products/three-panel-landscape-set.jpg",
+    gallery: [
+      "/images/products/three-panel-landscape-set-gallery-light.jpg",
+      "/images/products/three-panel-landscape-set-bedroom.jpg",
+      "/images/products/three-panel-landscape-set-spotlight.jpg",
+    ],
     description: "The Taj Mahal at sunset, split across three canvas panels for a striking, gallery-style wall.",
     isTrending: true,
     variants: standardVariants("tpl"),
