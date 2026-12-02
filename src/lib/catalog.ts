@@ -24,6 +24,8 @@ export type Variant = {
 export type Product = {
   slug: string;
   name: string;
+  /** Optional small line under the name, e.g. "Custom from your photo". */
+  tagline?: string;
   categorySlug: string;
   description: string;
   isTrending: boolean;
@@ -70,7 +72,7 @@ export const products: Product[] = [
     categorySlug: "family-portraits",
     image: "/images/products/family-portrait-canvas.jpg",
     badge: { label: "Make it yours ✦", tone: "light" },
-    description: "A timeless family portrait printed on pure canvas — made for your living room wall.",
+    description: "Your whole crew in one frame. Send us a family photo and we turn it into a gallery-style canvas for your living room.",
     isTrending: true,
     variants: standardVariants("fpc"),
   },
@@ -80,7 +82,7 @@ export const products: Product[] = [
     categorySlug: "gifts",
     image: "/images/products/couple-memory-canvas.jpg",
     badge: { label: "Hot rn 🔥", tone: "brand" },
-    description: "Your special moment together, printed on canvas. A gift that lasts.",
+    description: "The proposal, the first trip, the big day. Turn your favourite moment together into a canvas that lasts.",
     isTrending: true,
     variants: standardVariants("cmc"),
   },
@@ -90,7 +92,7 @@ export const products: Product[] = [
     categorySlug: "wall-art",
     image: "/images/products/abstract-wall-art-3.jpg",
     badge: { label: "Fresh drop", tone: "dark" },
-    description: "Bold abstract artwork printed on canvas to bring colour to any room.",
+    description: "A moody red-wine still life with rich, warm tones. Made for dining rooms, bars and cosy corners.",
     isTrending: true,
     variants: standardVariants("awa"),
   },
@@ -100,7 +102,7 @@ export const products: Product[] = [
     categorySlug: "photo-canvas",
     image: "/images/products/pet-portrait-canvas.jpg",
     badge: { label: "Fan fave ♡", tone: "light" },
-    description: "Celebrate your pet with a custom canvas portrait.",
+    description: "A leopard dripping in diamonds: bold, luxe and impossible to ignore. A statement piece for any wall.",
     isTrending: true,
     variants: standardVariants("ppc"),
   },
@@ -109,7 +111,7 @@ export const products: Product[] = [
     name: "Travel Collage Canvas",
     categorySlug: "photo-canvas",
     image: "/images/products/travel-collage-canvas.jpg",
-    description: "Combine your favourite travel photos into one collage canvas.",
+    description: "India's icons in one golden-hour collage. A love letter to Bharat for your wall.",
     isTrending: true,
     variants: standardVariants("tcc"),
   },
@@ -118,7 +120,7 @@ export const products: Product[] = [
     name: "Spiritual Art Canvas",
     categorySlug: "wall-art",
     image: "/images/products/spiritual-art-canvas-2.jpg",
-    description: "Peaceful spiritual artwork printed on canvas for your home or office.",
+    description: "A serene Buddha bathed in golden light. Brings calm to your home, office or meditation corner.",
     isTrending: true,
     variants: standardVariants("sac"),
   },
@@ -127,7 +129,7 @@ export const products: Product[] = [
     name: "3-Panel Landscape Set",
     categorySlug: "multi-panel",
     image: "/images/products/three-panel-landscape-set.jpg",
-    description: "A landscape split across three canvas panels for a striking wall display.",
+    description: "The Taj Mahal at sunset, split across three canvas panels for a striking, gallery-style wall.",
     isTrending: true,
     variants: standardVariants("tpl"),
   },

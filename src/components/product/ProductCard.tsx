@@ -47,6 +47,7 @@ export function ProductCard({ product }: { product: Product }) {
       </div>
       <span className="mt-1 text-[11px] font-medium tracking-[0.15em] text-muted">THE CANVAS INDIA</span>
       <span className="text-sm font-bold uppercase tracking-wide group-hover:text-brand">{product.name}</span>
+      {product.tagline && <span className="text-xs text-muted">{product.tagline}</span>}
       <span className="text-sm">From {formatINR(startingPrice(product))}</span>
     </Link>
   );

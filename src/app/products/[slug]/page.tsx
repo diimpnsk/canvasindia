@@ -86,7 +86,12 @@ async function ProductContent({ params }: { params: Params }) {
       <section className="grid gap-10 md:grid-cols-2 lg:gap-14">
         <ProductGallery productName={product.name} image={product.image} />
         <div className="flex flex-col gap-4">
-          <h1 className="font-display text-4xl font-bold leading-tight">{product.name}</h1>
+          <div>
+            {product.tagline && (
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">{product.tagline}</p>
+            )}
+            <h1 className="mt-1 font-display text-4xl font-bold leading-tight">{product.name}</h1>
+          </div>
           <a href="#reviews" className="flex items-center gap-2 text-sm font-medium text-brand">
             <RatingStars rating={average} />
             {reviews.length ? `${average.toFixed(1)} · ${reviews.length} reviews` : "No reviews yet"}
